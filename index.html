@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#066C57" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="سبد ما" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>سبد ما — لیست خرید هوشمند دونفره</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'Tahoma', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            appbg: '#F4F7F6',
+            emeraldBrand: {
+              50: '#EBF4F0',
+              100: '#D6EAE1',
+              500: '#16856D',
+              600: '#08725C',
+              700: '#065D4B',
+              800: '#054C3D',
+            },
+            urgent: {
+              50: '#FEF2F0',
+              100: '#FDE0DC',
+              600: '#D63B2C',
+              700: '#B02A1E',
+            },
+            warn: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              700: '#92400E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+      letter-spacing: 0;
+    }
+    html, body {
+      font-family: 'Vazirmatn', 'Tahoma', system-ui, sans-serif;
+      background-color: #F4F7F6;
+      color: #1D2623;
+      margin: 0;
+      min-height: 100vh;
+      font-size: 15px;
+      line-height: 1.6;
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-gradient {
+      background: linear-gradient(115deg, #05614E 0%, #107A64 52%, #229278 100%);
+    }
+    .card-soft {
+      box-shadow: 0 3px 14px rgba(10, 48, 39, 0.045);
+    }
+    .urgent-edge {
+      box-shadow: inset -3px 0 0 0 #D63B2C, 0 3px 14px rgba(10, 48, 39, 0.045);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    [dir="rtl"] .icon-directional {
+      transform: scaleX(-1);
+    }
+    @keyframes sheetRise {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .sheet-enter {
+      animation: sheetRise 210ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-fade {
+      animation: fadeIn 180ms ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- SCREEN 1: STARTUP ROLE SELECTION -->
+  <section id="onboardingScreen" class="min-h-screen max-w-md mx-auto px-5 py-8 flex flex-col justify-between view-fade">
+    <div>
+      <!-- Brand Header -->
+      <div class="flex items-center gap-3 mb-6">
+        <img src="icon-192.png" alt="لوگوی سبد ما" class="w-12 h-12 rounded-2xl shadow-sm object-cover shrink-0" />
+        <div>
+          <h1 class="text-xl font-bold text-[#192320]">سبد ما</h1>
+          <p class="text-[13px] text-[#64736E] flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
+            <span id="onboardingSyncText">پیش‌نمایش محلی</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Mini Emerald Hero Card -->
+      <div class="hero-gradient rounded-[26px] p-5 text-white flex items-center justify-between gap-3 mb-6 shadow-md shadow-emeraldBrand-700/15">
+        <div>
+          <h2 class="text-lg font-bold leading-snug">با کدام نقش وارد می‌شوید؟</h2>
+          <p class="text-[13px] text-emeraldBrand-50/90 mt-1">فضای برنامه و ابزارها متناسب با گوشی شما تنظیم می‌شود.</p>
+          <p id="onboardingSummaryBadge" class="text-[12px] font-semibold text-[#FFD57E] mt-2"></p>
+        </div>
+        <div class="w-16 h-16 shrink-0">
+          <svg viewBox="0 0 110 110" class="w-full h-full" aria-hidden="true">
+            <rect x="26" y="44" width="58" height="48" rx="9" fill="#F9C56E"/>
+            <path d="M26 52h58v6H26z" fill="#F2B14B"/>
+            <path d="M44 63c0 7 5 11 11 11s11-4 11-11" fill="none" stroke="#B66B2B" stroke-width="3.2" stroke-linecap="round"/>
+            <rect x="33" y="18" width="13" height="28" rx="6" transform="rotate(-12 39 32)" fill="#E99A44"/>
+            <rect x="49" y="23" width="16" height="24" rx="4" fill="#EAF6FF"/>
+            <rect x="49" y="31" width="16" height="7" fill="#5EB2F7"/>
+            <path d="M70 44c0-14 10-22 15-20 3 2 1 13-6 20" fill="#6FD06B"/>
+            <circle cx="77" cy="83" r="11" fill="#EE5A4D"/>
+            <path d="M77 72c2-4 6-5 9-4-1 4-5 6-9 4z" fill="#7BE077"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Role Selection Cards -->
+      <div class="space-y-3">
+        <button id="selectMyPhoneBtn" type="button" class="w-full text-start bg-white rounded-2xl p-4 card-soft border border-transparent hover:border-emeraldBrand-600 active:scale-[0.99] transition-[border-color,transform] duration-150 flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-emeraldBrand-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="shopping-bag" class="w-5 h-5" stroke-width="1.7"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <span class="text-[15px] font-bold text-[#192320]">گوشی من (خریدار در مغازه)</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-[#85948F] icon-directional" stroke-width="1.8"></i>
+            </div>
+            <p class="text-[13px] text-[#64736E] mt-1">گروه‌بندی بر اساس مغازه، دکمه «تو مغازه‌ام»، تیک خرید و گزارش دلیل پیدا نشدن کالا.</p>
+          </div>
+        </button>
+
+        <button id="selectSpousePhoneBtn" type="button" class="w-full text-start bg-white rounded-2xl p-4 card-soft border border-transparent hover:border-emeraldBrand-600 active:scale-[0.99] transition-[border-color,transform] duration-150 flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-emeraldBrand-50 text-emeraldBrand-600 flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="clipboard-pen" class="w-5 h-5" stroke-width="1.7"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <span class="text-[15px] font-bold text-[#192320]">گوشی همسرم (ثبت سفارش)</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-[#85948F] icon-directional" stroke-width="1.8"></i>
+            </div>
+            <p class="text-[13px] text-[#64736E] mt-1">ثبت سریع با اولویت ضروری/عادی، اقلام پرتکرار، ویرایش، حذف و پیگیری لحظه‌ای وضعیت خرید.</p>
+          </div>
+        </button>
+      </div>
+
+      <label class="mt-5 flex items-center gap-2.5 px-1 cursor-pointer select-none">
+        <input id="rememberRoleCheck" type="checkbox" class="w-4 h-4 rounded accent-[#08725C]" />
+        <span class="text-[13px] text-[#5B6B66]">انتخاب من را برای دفعات بعد به خاطر بسپار</span>
+      </label>
+    </div>
+
+    <div class="pt-6 text-center text-[12px] text-[#7D8C87]">
+      همیشه می‌توانید از نوار بالای صفحه بین «گوشی من» و «گوشی همسرم» جابه‌جا شوید.
+    </div>
+  </section>
+
+  <!-- SCREEN 2: MAIN APP (EMERALD REFERENCE UI + FULL FUNCTIONALITY) -->
+  <div id="mainApp" class="hidden min-h-screen max-w-md mx-auto flex-col bg-appbg pb-24 view-fade">
+    <div class="px-4 pt-3.5 space-y-3.5">
+      <!-- 1. Top Pill Device Switcher -->
+      <div class="bg-[#E3ECE8] p-1 rounded-2xl grid grid-cols-2 gap-1">
+        <button id="tabSpousePhone" type="button" class="h-10 rounded-xl text-[13px] font-semibold flex items-center justify-center gap-1.5 transition-colors">
+          <i data-lucide="smartphone" class="w-4 h-4" stroke-width="1.8"></i>
+          <span>گوشی همسرم</span>
+        </button>
+        <button id="tabMyPhone" type="button" class="h-10 rounded-xl text-[13px] font-semibold flex items-center justify-center gap-1.5 transition-colors">
+          <i data-lucide="smartphone" class="w-4 h-4" stroke-width="1.8"></i>
+          <span>گوشی من</span>
+        </button>
+      </div>
+
+      <!-- 2. Brand Row + At-Store + Guide -->
+      <header class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img src="icon-192.png" alt="لوگوی سبد ما" class="w-11 h-11 rounded-2xl shadow-sm object-cover shrink-0" />
+          <div class="min-w-0">
+            <h1 class="text-[18px] font-bold text-[#1B2522] leading-tight">سبد ما</h1>
+            <p class="text-[12px] text-[#6D7C77] flex items-center gap-1.5 mt-0.5 truncate">
+              <span id="statusDot" class="w-2 h-2 rounded-full bg-amber-400 inline-block shrink-0"></span>
+              <span id="statusLabel" class="truncate">پیش‌نمایش محلی</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="atStoreBtn" type="button" class="h-10 px-3 rounded-2xl bg-white card-soft text-[#2C3A36] text-[12px] font-bold flex items-center gap-1.5 hover:bg-emeraldBrand-50 transition-colors">
+            <i data-lucide="store" class="w-4 h-4 text-emeraldBrand-600" stroke-width="1.8"></i>
+            <span>تو مغازه‌ام</span>
+          </button>
+          <button id="openGuideBtn" type="button" class="h-10 px-3 rounded-2xl bg-white card-soft text-[#2C3A36] text-[12px] font-bold flex items-center gap-1 hover:bg-emeraldBrand-50 transition-colors">
+            <i data-lucide="help-circle" class="w-4 h-4 text-emeraldBrand-600" stroke-width="1.8"></i>
+            <span>راهنما</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Live At-Store Banner -->
+      <div id="atStoreBanner" class="hidden rounded-2xl bg-emeraldBrand-700 text-white px-4 py-3 text-[13px] flex items-center justify-between gap-2.5 shadow-sm">
+        <div class="flex items-center gap-2 min-w-0">
+          <i data-lucide="bell-ring" class="w-4 h-4 text-[#FFD57E] shrink-0" stroke-width="2"></i>
+          <span id="atStoreBannerText" class="leading-snug"></span>
+        </div>
+        <button id="stopAtStoreBtn" type="button" class="px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-[12px] font-bold shrink-0">پایان</button>
+      </div>
+
+      <!-- 3. Emerald Hero Summary Card -->
+      <section class="hero-gradient rounded-[26px] p-4 sm:p-5 text-white shadow-lg shadow-emeraldBrand-700/15 relative overflow-hidden">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex-1 min-w-0">
+            <h2 id="heroRemainingTitle" class="text-[22px] font-bold leading-tight">۳ قلم مانده</h2>
+            <p id="heroUrgentSubtitle" class="text-[13px] font-semibold text-[#FFD57E] mt-1">۲ مورد ضروری دارید</p>
+
+            <div class="mt-4 w-full h-2 rounded-full bg-white/20 overflow-hidden">
+              <div id="heroProgressFill" class="h-full rounded-full bg-[#A6EAD6] transition-[transform] duration-300 origin-right" style="transform: scaleX(0.3)"></div>
+            </div>
+            <p id="heroProgressText" class="text-[12px] text-white/85 mt-1.5">۱ از ۴ قلم خریده شده</p>
+          </div>
+
+          <!-- Grocery Bag Vector Illustration -->
+          <div class="w-[104px] h-[104px] shrink-0">
+            <svg viewBox="0 0 130 130" class="w-full h-full" aria-hidden="true">
+              <circle cx="65" cy="67" r="48" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" stroke-dasharray="4 5"/>
+              <path d="M110 38v10M105 43h10" stroke="#FFE082" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M22 68v9M17.5 72.5h9" stroke="#FFE082" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M27 32v7M23.5 35.5h7" stroke="#A7F3D0" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="108" cy="76" r="2.5" fill="#A7F3D0" opacity="0.8"/>
+              <g transform="rotate(14 82 40)">
+                <rect x="75" y="16" width="16" height="44" rx="8" fill="#F29E4C"/>
+                <path d="M79 25l8 4M79 33l8 4M79 41l8 4" stroke="#D17828" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <path d="M55 56c-4-16-17-24-21-20-3 3 1 15 11 22" fill="#52C462"/>
+              <path d="M58 54c-1-17-10-30-16-28-5 2-2 17 7 28" fill="#7BE07B"/>
+              <path d="M58 58l-14-18 8-4 12 20z" fill="#F97332"/>
+              <rect x="57" y="34" width="20" height="30" rx="5" fill="#EEF7FF"/>
+              <rect x="61" y="27" width="12" height="8" rx="2.5" fill="#D5ECFF"/>
+              <rect x="60" y="25" width="14" height="4" rx="2" fill="#55AEF7"/>
+              <rect x="57" y="44" width="20" height="8" fill="#63B6F7"/>
+              <circle cx="48" cy="54" r="9" fill="#EF5347"/>
+              <path d="M35 55h62l-5 47a9 9 0 0 1-9 8H49a9 9 0 0 1-9-8l-5-47z" fill="#FAD07A"/>
+              <path d="M35 55h62l-1.5 11H36.5L35 55z" fill="#F3B950"/>
+              <path d="M51 73c0 9 6.5 15 15 15s15-6 15-15" fill="none" stroke="#B66B2B" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="51" cy="72" r="2.2" fill="#B66B2B"/>
+              <circle cx="81" cy="72" r="2.2" fill="#B66B2B"/>
+              <circle cx="38" cy="100" r="13" fill="#EC4E43"/>
+              <ellipse cx="34" cy="96" rx="3" ry="4.5" fill="rgba(255,255,255,0.22)" transform="rotate(-15 34 96)"/>
+              <path d="M38 87c2-5 8-7 12-5-2 5-7 7-12 5z" fill="#6ED973"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Segmented Tab Bar + Search Button -->
+      <div class="flex items-center gap-2.5">
+        <div class="flex-1 bg-[#E5ECE9] p-1 rounded-2xl grid grid-cols-2 gap-1">
+          <button id="tabPendingBtn" type="button" class="h-10 rounded-xl text-[13px] font-bold flex items-center justify-center gap-2 transition-colors">
+            <span id="tabPendingText">برای خرید</span>
+            <span id="badgePending" class="min-w-[24px] h-6 px-1.5 rounded-lg text-[12px] font-bold flex items-center justify-center">۰</span>
+          </button>
+          <button id="tabSecondaryBtn" type="button" class="h-10 rounded-xl text-[13px] font-bold flex items-center justify-center gap-2 transition-colors">
+            <span id="tabSecondaryText">خریده‌شده</span>
+            <span id="badgeSecondary" class="min-w-[24px] h-6 px-1.5 rounded-lg text-[12px] font-bold flex items-center justify-center">۰</span>
+          </button>
+        </div>
+
+        <button id="toggleSearchBtn" type="button" aria-label="جستجو" class="w-12 h-12 rounded-2xl bg-white card-soft text-[#1F2C28] flex items-center justify-center hover:bg-emeraldBrand-50 transition-colors shrink-0">
+          <i data-lucide="search" class="w-5 h-5" stroke-width="1.8"></i>
+        </button>
+      </div>
+
+      <!-- Collapsible Search Bar -->
+      <div id="searchBarWrap" class="hidden">
+        <div class="relative">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="جستجوی نام کالا، توضیح یا مغازه..."
+            class="w-full h-11 bg-white rounded-2xl card-soft ps-4 pe-10 text-[14px] text-[#1D2623] placeholder:text-[#8A9994] focus:outline-none focus:ring-2 focus:ring-emeraldBrand-600/30"
+          />
+          <button id="clearSearchBtn" type="button" aria-label="پاک کردن" class="absolute left-3 top-1/2 -translate-y-1/2 text-[#8A9994] hover:text-[#1D2623]">
+            <i data-lucide="x" class="w-4 h-4" stroke-width="2"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Spouse Quick Composer (Only in Spouse Mode on Primary Tab) -->
+      <section id="spouseQuickComposer" class="hidden bg-white rounded-2xl p-3.5 card-soft space-y-2.5">
+        <form id="quickAddForm" class="space-y-2.5">
+          <div class="flex items-center gap-2">
+            <input
+              id="quickNameInput"
+              type="text"
+              placeholder="ثبت سریع کالا... مثلاً شیر کم‌چرب"
+              autocomplete="off"
+              class="flex-1 h-11 bg-appbg rounded-xl px-3.5 text-[14px] text-[#1D2623] placeholder:text-[#8A9994] focus:outline-none focus:ring-2 focus:ring-emeraldBrand-600/25 focus:bg-white"
+            />
+            <button type="submit" class="h-11 px-4 rounded-xl bg-emeraldBrand-600 hover:bg-emeraldBrand-700 text-white text-[13px] font-bold shrink-0 transition-colors">
+              ثبت
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <button id="quickUrgentBtn" type="button" aria-pressed="false" class="h-8 px-2.5 rounded-xl text-[12px] font-bold flex items-center gap-1 transition-colors bg-appbg text-[#52635E]">
+                <i data-lucide="flame" class="w-3.5 h-3.5" stroke-width="2"></i>
+                <span>ضروری</span>
+              </button>
+              <select id="quickCategorySelect" aria-label="محل خرید" class="h-8 ps-2.5 pe-2 rounded-xl bg-appbg text-[#44544F] text-[12px] font-semibold focus:outline-none">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+            <button id="openDetailAddBtn" type="button" class="text-[12px] font-bold text-emeraldBrand-600 hover:underline flex items-center gap-1">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5" stroke-width="2"></i>
+              <span>مقدار و توضیح</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Category Filter Chips (Active on Primary Tab) -->
+      <div id="categoryFilterStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Main List / Staples Container -->
+      <main id="mainContentContainer" class="space-y-4 pt-0.5">
+        <!-- Rendered dynamically by JS -->
+      </main>
+
+      <!-- Empty State -->
+      <div id="emptyStateBox" class="hidden bg-white rounded-3xl card-soft py-12 px-6 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-emeraldBrand-50 text-emeraldBrand-600 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="check-circle-2" class="w-6 h-6" stroke-width="1.8"></i>
+        </div>
+        <h3 id="emptyTitle" class="text-[15px] font-bold text-[#1D2623]">موردی در این بخش نیست</h3>
+        <p id="emptyDesc" class="text-[13px] text-[#6E7D78] mt-1">همه اقلام خریداری شده‌اند یا می‌توانید مورد جدیدی ثبت کنید.</p>
+      </div>
+    </div>
+
+    <!-- 5. Sticky Bottom Full-Width CTA Button -->
+    <div id="bottomCtaWrap" class="fixed bottom-0 inset-x-0 z-30 bg-gradient-to-t from-appbg via-appbg/95 to-transparent pt-3 pb-4 px-4">
+      <div class="max-w-md mx-auto">
+        <button
+          id="bottomAddBtn"
+          type="button"
+          class="w-full h-[52px] rounded-2xl bg-emeraldBrand-600 hover:bg-emeraldBrand-700 active:scale-[0.99] text-white text-[15px] font-bold shadow-lg shadow-emeraldBrand-700/20 flex items-center justify-center gap-2 transition-[background-color,transform] duration-150"
+        >
+          <i data-lucide="plus" class="w-5 h-5" stroke-width="2.2"></i>
+          <span id="bottomAddLabel">افزودن کالا</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM SHEET: ADD / EDIT ITEM -->
+  <div id="itemSheet" class="fixed inset-0 z-50 hidden items-end justify-center bg-[#0F1B17]/40 backdrop-blur-[2px]">
+    <div class="bg-white w-full max-w-md rounded-t-[28px] px-5 pt-3 pb-6 sheet-enter max-h-[90vh] overflow-y-auto">
+      <div class="w-11 h-1.5 rounded-full bg-[#DCE5E1] mx-auto mb-4"></div>
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="sheetHeading" class="text-[16px] font-bold text-[#1B2522]">افزودن کالا</h2>
+        <button id="closeItemSheetBtn" type="button" aria-label="بستن" class="w-9 h-9 rounded-xl bg-appbg text-[#64736E] flex items-center justify-center hover:bg-emeraldBrand-50">
+          <i data-lucide="x" class="w-5 h-5" stroke-width="1.8"></i>
+        </button>
+      </div>
+
+      <form id="itemForm" class="space-y-4">
+        <input type="hidden" id="editIdInput" value="" />
+        <div>
+          <label for="nameInput" class="block text-[13px] font-semibold text-[#44544F] mb-1.5">نام کالا</label>
+          <input id="nameInput" type="text" required placeholder="مثلاً گوجه‌فرنگی، مایع ظرفشویی..." class="w-full h-12 bg-appbg rounded-2xl px-4 text-[15px] text-[#1D2623] placeholder:text-[#8E9D98] focus:outline-none focus:ring-2 focus:ring-emeraldBrand-600/30 focus:bg-white border border-transparent focus:border-emeraldBrand-600/40" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="qtyInput" class="block text-[13px] font-semibold text-[#44544F] mb-1.5">مقدار</label>
+            <input id="qtyInput" type="text" placeholder="مثلاً ۱ کیلو یا ۱ بطری" class="w-full h-12 bg-appbg rounded-2xl px-4 text-[14px] text-[#1D2623] placeholder:text-[#8E9D98] focus:outline-none focus:ring-2 focus:ring-emeraldBrand-600/30 focus:bg-white border border-transparent focus:border-emeraldBrand-600/40" />
+          </div>
+          <div>
+            <span class="block text-[13px] font-semibold text-[#44544F] mb-1.5">اولویت</span>
+            <div class="grid grid-cols-2 bg-appbg p-1 rounded-2xl h-12">
+              <button id="prioNormalBtn" type="button" class="rounded-xl text-[13px] font-bold transition-colors">عادی</button>
+              <button id="prioUrgentBtn" type="button" class="rounded-xl text-[13px] font-bold transition-colors">ضروری</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="block text-[13px] font-semibold text-[#44544F] mb-1.5">محل خرید (دسته‌بندی)</span>
+          <div id="sheetCategoryGrid" class="grid grid-cols-3 gap-2"></div>
+        </div>
+
+        <div>
+          <label for="noteInput" class="block text-[13px] font-semibold text-[#44544F] mb-1.5">توضیح کوتاه (اختیاری)</label>
+          <input id="noteInput" type="text" placeholder="مثلاً رایحه لیمو، برند کاله..." class="w-full h-12 bg-appbg rounded-2xl px-4 text-[14px] text-[#1D2623] placeholder:text-[#8E9D98] focus:outline-none focus:ring-2 focus:ring-emeraldBrand-600/30 focus:bg-white border border-transparent focus:border-emeraldBrand-600/40" />
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <button type="submit" class="flex-1 h-12 rounded-2xl bg-emeraldBrand-600 hover:bg-emeraldBrand-700 text-white text-[15px] font-bold transition-colors">
+            ذخیره در لیست
+          </button>
+          <button id="deleteItemBtn" type="button" class="hidden h-12 px-4 rounded-2xl bg-urgent-50 text-urgent-600 text-[13px] font-bold hover:bg-urgent-100 transition-colors">
+            حذف
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- BOTTOM SHEET: UNAVAILABLE REASON -->
+  <div id="unavailableSheet" class="fixed inset-0 z-50 hidden items-end justify-center bg-[#0F1B17]/40 backdrop-blur-[2px]">
+    <div class="bg-white w-full max-w-md rounded-t-[28px] px-5 pt-3 pb-6 sheet-enter">
+      <div class="w-11 h-1.5 rounded-full bg-[#DCE5E1] mx-auto mb-4"></div>
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="text-[16px] font-bold text-[#1B2522]">گزارش پیدا نشدن کالا</h2>
+        <button id="closeUnavailableSheetBtn" type="button" aria-label="بستن" class="w-9 h-9 rounded-xl bg-appbg text-[#64736E] flex items-center justify-center">
+          <i data-lucide="x" class="w-5 h-5" stroke-width="1.8"></i>
+        </button>
+      </div>
+      <p id="unavailableItemLabel" class="text-[13px] text-[#5B6B66] mb-3"></p>
+      <div id="unavailablePresetReasons" class="flex flex-wrap gap-2 mb-3">
+        <button type="button" data-reason="مغازه تمام کرده بود" class="px-3 py-2 rounded-xl bg-warn-50 border border-warn-100 text-warn-700 text-[13px] font-semibold hover:bg-warn-100 transition-colors">مغازه تمام کرده بود</button>
+        <button type="button" data-reason="مغازه بسته بود" class="px-3 py-2 rounded-xl bg-warn-50 border border-warn-100 text-warn-700 text-[13px] font-semibold hover:bg-warn-100 transition-colors">مغازه بسته بود</button>
+        <button type="button" data-reason="کیفیتش مناسب نبود" class="px-3 py-2 rounded-xl bg-warn-50 border border-warn-100 text-warn-700 text-[13px] font-semibold hover:bg-warn-100 transition-colors">کیفیتش مناسب نبود</button>
+        <button type="button" data-reason="برند مورد نظر نبود" class="px-3 py-2 rounded-xl bg-warn-50 border border-warn-100 text-warn-700 text-[13px] font-semibold hover:bg-warn-100 transition-colors">برند مورد نظر نبود</button>
+      </div>
+      <div class="flex items-center gap-2">
+        <input id="customReasonInput" type="text" placeholder="یا دلیل دیگری بنویسید..." class="flex-1 h-11 bg-appbg rounded-xl px-3.5 text-[14px] focus:outline-none focus:ring-2 focus:ring-emeraldBrand-600/25" />
+        <button id="submitCustomReasonBtn" type="button" class="h-11 px-4 rounded-xl bg-emeraldBrand-600 hover:bg-emeraldBrand-700 text-white text-[13px] font-bold">ثبت</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM SHEET: GUIDE & SUPABASE SYNC -->
+  <div id="guideSheet" class="fixed inset-0 z-50 hidden items-end justify-center bg-[#0F1B17]/40 backdrop-blur-[2px]">
+    <div class="bg-white w-full max-w-md rounded-t-[28px] px-5 pt-3 pb-6 sheet-enter max-h-[88vh] overflow-y-auto">
+      <div class="w-11 h-1.5 rounded-full bg-[#DCE5E1] mx-auto mb-4"></div>
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-[16px] font-bold text-[#1B2522]">راهنما و اتصال دو گوشی</h2>
+        <button id="closeGuideSheetBtn" type="button" aria-label="بستن" class="w-9 h-9 rounded-xl bg-appbg text-[#64736E] flex items-center justify-center">
+          <i data-lucide="x" class="w-5 h-5" stroke-width="1.8"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4 text-[13px] text-[#4C5C57]">
+        <div class="bg-emeraldBrand-50 rounded-2xl p-3.5 text-emeraldBrand-800 leading-relaxed">
+          در <strong>گوشی من</strong> سفارش‌ها به تفکیک مغازه نشان داده می‌شوند و می‌توانید تیک خرید بزنید یا دلیل پیدا نشدن را ثبت کنید. در <strong>گوشی همسرم</strong> ثبت سریع، اقلام پرتکرار و مدیریت کامل سفارش‌ها فعال است.
+        </div>
+
+        <button id="installPwaBtn" type="button" class="w-full h-11 rounded-2xl bg-emeraldBrand-600 hover:bg-emeraldBrand-700 text-white font-bold flex items-center justify-center gap-2 transition-colors shadow-sm">
+          <i data-lucide="download" class="w-4 h-4" stroke-width="2"></i>
+          <span id="installPwaBtnLabel">نصب اپلیکیشن روی گوشی</span>
+        </button>
+
+        <button id="backToOnboardingBtn" type="button" class="w-full h-11 rounded-2xl bg-appbg hover:bg-emeraldBrand-50 text-[#1D2623] font-bold flex items-center justify-center gap-2 transition-colors">
+          <i data-lucide="users" class="w-4 h-4 text-emeraldBrand-600" stroke-width="1.8"></i>
+          <span>بازگشت به صفحه انتخاب نقش اولیه</span>
+        </button>
+
+        <div class="pt-2 border-t border-[#E6ECE9] space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-[#1D2623]">اتصال آنلاین با <bdi>Supabase</bdi></span>
+            <button id="copySqlBtn" type="button" class="text-emeraldBrand-600 font-bold flex items-center gap-1 hover:underline">
+              <i data-lucide="copy" class="w-3.5 h-3.5" stroke-width="2"></i>
+              <span>کپی کد SQL</span>
+            </button>
+          </div>
+
+          <pre id="sqlSnippet" dir="ltr" class="bg-[#18221F] text-[#E6F2EE] p-3 rounded-2xl text-[11px] overflow-x-auto leading-relaxed">create table shopping_items (
+  id text primary key,
+  name text not null,
+  qty text default '',
+  category text default 'supermarket',
+  urgent boolean default false,
+  note text default '',
+  status text default 'pending',
+  unavailable_reason text default '',
+  added_at text default ''
+);
+alter table shopping_items enable row level security;
+create policy "Couple access" on shopping_items for all using (true) with check (true);</pre>
+
+          <form id="syncForm" class="space-y-2.5">
+            <input id="sbUrlInput" dir="ltr" type="url" placeholder="https://xxxx.supabase.co" class="w-full h-11 bg-appbg rounded-xl px-3.5 text-[13px] text-end focus:outline-none focus:ring-2 focus:ring-emeraldBrand-600/30" />
+            <input id="sbKeyInput" dir="ltr" type="text" placeholder="Supabase Anon Public Key" class="w-full h-11 bg-appbg rounded-xl px-3.5 text-[13px] text-end focus:outline-none focus:ring-2 focus:ring-emeraldBrand-600/30" />
+            <div class="flex items-center gap-2">
+              <button type="submit" class="flex-1 h-11 rounded-xl bg-emeraldBrand-600 hover:bg-emeraldBrand-700 text-white font-bold transition-colors">ذخیره و همگام‌سازی</button>
+              <button id="useLocalBtn" type="button" class="h-11 px-3.5 rounded-xl bg-appbg text-[#52635E] font-semibold">حالت محلی</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SNACKBAR WITH UNDO -->
+  <div id="snackbar" class="fixed bottom-20 inset-x-0 z-50 hidden justify-center px-4 pointer-events-none">
+    <div class="pointer-events-auto bg-[#18221F] text-white rounded-2xl px-4 py-3 text-[13px] flex items-center justify-between gap-4 shadow-xl max-w-sm w-full">
+      <span id="snackbarMsg" class="truncate"></span>
+      <button id="snackbarUndoBtn" type="button" class="hidden text-[#86EFAC] font-bold shrink-0">بازگردانی</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const KEY_ITEMS = 'hamkharid_full_items_v2';
+      const KEY_STAPLES = 'hamkharid_full_staples_v2';
+      const KEY_ROLE = 'hamkharid_full_role_v2';
+      const KEY_SYNC = 'hamkharid_full_sync_v2';
+
+      const faNum = new Intl.NumberFormat('fa-IR');
+
+      const CATEGORIES = [
+        { id: 'supermarket', label: 'سوپرمارکت', dot: 'bg-emeraldBrand-600' },
+        { id: 'bakery', label: 'نانوایی', dot: 'bg-amber-500' },
+        { id: 'produce', label: 'میوه و تره‌بار', dot: 'bg-lime-600' },
+        { id: 'butcher', label: 'پروتئینی', dot: 'bg-rose-500' },
+        { id: 'pharmacy', label: 'داروخانه', dot: 'bg-sky-500' },
+        { id: 'other', label: 'سایر', dot: 'bg-stone-500' }
+      ];
+
+      const DEFAULT_STAPLES = [
+        { name: 'نان سنگک', qty: '۲ عدد', category: 'bakery', note: 'برشته' },
+        { name: 'شیر کم‌چرب', qty: '۱ بطری', category: 'supermarket', note: 'تاریخ روز' },
+        { name: 'تخم‌مرغ', qty: '۱ شانه', category: 'supermarket', note: '' },
+        { name: 'گوجه‌فرنگی', qty: '۱ کیلو', category: 'produce', note: '' },
+        { name: 'سیب‌زمینی', qty: '۲ کیلو', category: 'produce', note: '' },
+        { name: 'ماست سون', qty: '۱ عدد', category: 'supermarket', note: '' },
+        { name: 'سینه مرغ', qty: '۱ بسته', category: 'butcher', note: '' },
+        { name: 'مایع ظرفشویی', qty: '۱ بطری', category: 'supermarket', note: 'رایحه لیمو' }
+      ];
+
+      const DEFAULT_ITEMS = [
+        { id: 'i1', name: 'شیر کم‌چرب', qty: '۲ بطری', category: 'supermarket', urgent: true, note: 'ترجیحاً برند کاله، تاریخ روز', status: 'pending', unavailableReason: '', addedAt: '۱۸:۱۰' },
+        { id: 'i2', name: 'نان سنگک کنجدی', qty: '۲ عدد', category: 'bakery', urgent: true, note: 'برشته باشد', status: 'pending', unavailableReason: '', addedAt: '۱۸:۱۵' },
+        { id: 'i3', name: 'گوجه‌فرنگی', qty: '۱ کیلو', category: 'produce', urgent: false, note: 'سفت و قرمز', status: 'pending', unavailableReason: '', addedAt: '۱۷:۴۰' },
+        { id: 'i4', name: 'مایع ظرفشویی', qty: '۱ بطری', category: 'supermarket', urgent: false, note: 'رایحه لیمو', status: 'pending', unavailableReason: '', addedAt: '۱۷:۴۵' },
+        { id: 'i5', name: 'قرص ویتامین D3', qty: '۱ بسته', category: 'pharmacy', urgent: false, note: 'دوز ۱۰۰۰', status: 'unavailable', unavailableReason: 'مغازه تمام کرده بود', addedAt: 'دیروز' },
+        { id: 'i6', name: 'تخم‌مرغ رسمی', qty: '۱۵ عددی', category: 'supermarket', urgent: false, note: '', status: 'bought', unavailableReason: '', addedAt: 'امروز صبح' }
+      ];
+
+      let state = {
+        role: null, // null -> onboarding, 'my' -> خریدار, 'spouse' -> ثبت‌کننده
+        activeTab: 'primary', // 'primary' (برای خرید / سفارش‌ها) | 'secondary' (خریده‌شده / پرتکرارها)
+        filter: 'all', // 'all' | 'urgent' | category.id
+        searchOpen: false,
+        searchQuery: '',
+        atStore: false,
+        quickUrgent: false,
+        quickCategory: 'supermarket',
+        formUrgent: false,
+        formCategory: 'supermarket',
+        unavailableTargetId: null,
+        items: [],
+        staples: [],
+        sync: { url: '', key: '' },
+        undoFn: null
+      };
+
+      let toastTimer = null;
+      let pollTimer = null;
+
+      function fmt(n) { return faNum.format(n); }
+
+      function nowFa() {
+        const d = new Date();
+        return (String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'))
+          .replace(/\d/g, x => '۰۱۲۳۴۵۶۷۸۹'[x]);
+      }
+
+      function esc(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getCat(id) {
+        return CATEGORIES.find(c => c.id === id) || CATEGORIES[CATEGORIES.length - 1];
+      }
+
+      function loadAll() {
+        try {
+          const raw = localStorage.getItem(KEY_ITEMS);
+          state.items = raw ? JSON.parse(raw) : DEFAULT_ITEMS.slice();
+          const st = localStorage.getItem(KEY_STAPLES);
+          state.staples = st ? JSON.parse(st) : DEFAULT_STAPLES.slice();
+          const r = localStorage.getItem(KEY_ROLE);
+          if (r === 'my' || r === 'spouse') state.role = r;
+          const sy = localStorage.getItem(KEY_SYNC);
+          if (sy) {
+            const p = JSON.parse(sy);
+            if (p && p.url && p.key) state.sync = p;
+          }
+        } catch (e) {
+          state.items = DEFAULT_ITEMS.slice();
+          state.staples = DEFAULT_STAPLES.slice();
+        }
+      }
+
+      function saveItems() {
+        try { localStorage.setItem(KEY_ITEMS, JSON.stringify(state.items)); } catch (e) {}
+      }
+
+      function saveStaples() {
+        try { localStorage.setItem(KEY_STAPLES, JSON.stringify(state.staples)); } catch (e) {}
+      }
+
+      function isCloud() {
+        return Boolean(state.sync.url && state.sync.key && state.sync.url.startsWith('https://'));
+      }
+
+      async function pushCloud(item) {
+        if (!isCloud()) return;
+        try {
+          await fetch(state.sync.url.replace(/\/$/, '') + '/rest/v1/shopping_items', {
+            method: 'POST',
+            headers: {
+              'apikey': state.sync.key,
+              'Authorization': 'Bearer ' + state.sync.key,
+              'Content-Type': 'application/json',
+              'Prefer': 'resolution=merge-duplicates'
+            },
+            body: JSON.stringify({
+              id: item.id,
+              name: item.name,
+              qty: item.qty || '',
+              category: item.category || 'supermarket',
+              urgent: Boolean(item.urgent),
+              note: item.note || '',
+              status: item.status || 'pending',
+              unavailable_reason: item.unavailableReason || '',
+              added_at: item.addedAt || ''
+            })
+          });
+        } catch (e) {}
+      }
+
+      async function deleteCloud(id) {
+        if (!isCloud()) return;
+        try {
+          await fetch(state.sync.url.replace(/\/$/, '') + '/rest/v1/shopping_items?id=eq.' + encodeURIComponent(id), {
+            method: 'DELETE',
+            headers: {
+              'apikey': state.sync.key,
+              'Authorization': 'Bearer ' + state.sync.key
+            }
+          });
+        } catch (e) {}
+      }
+
+      async function pullCloud() {
+        if (!isCloud()) return;
+        try {
+          const res = await fetch(state.sync.url.replace(/\/$/, '') + '/rest/v1/shopping_items?select=*', {
+            headers: {
+              'apikey': state.sync.key,
+              'Authorization': 'Bearer ' + state.sync.key
+            }
+          });
+          if (!res.ok) return;
+          const rows = await res.json();
+          if (Array.isArray(rows)) {
+            state.items = rows.map(r => ({
+              id: r.id,
+              name: r.name,
+              qty: r.qty || '',
+              category: r.category || 'supermarket',
+              urgent: Boolean(r.urgent),
+              note: r.note || '',
+              status: r.status || 'pending',
+              unavailableReason: r.unavailable_reason || '',
+              addedAt: r.added_at || ''
+            }));
+            saveItems();
+            render();
+          }
+        } catch (e) {}
+      }
+
+      function setupPolling() {
+        if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+        if (isCloud()) {
+          pullCloud();
+          pollTimer = setInterval(pullCloud, 8000);
+        }
+      }
+
+      function showToast(msg, undoFn) {
+        const box = document.getElementById('snackbar');
+        const msgEl = document.getElementById('snackbarMsg');
+        const undoBtn = document.getElementById('snackbarUndoBtn');
+        msgEl.textContent = msg;
+        state.undoFn = undoFn || null;
+        undoBtn.classList.toggle('hidden', !undoFn);
+        box.classList.remove('hidden');
+        box.classList.add('flex');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          box.classList.add('hidden');
+          box.classList.remove('flex');
+          state.undoFn = null;
+        }, 3400);
+      }
+
+      function addItem(payload) {
+        const name = (payload.name || '').trim();
+        if (!name) return;
+        const item = {
+          id: 'i-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          name: name,
+          qty: (payload.qty || '').trim(),
+          category: payload.category || 'supermarket',
+          urgent: Boolean(payload.urgent),
+          note: (payload.note || '').trim(),
+          status: 'pending',
+          unavailableReason: '',
+          addedAt: nowFa()
+        };
+        state.items.unshift(item);
+        saveItems();
+        pushCloud(item);
+        state.activeTab = 'primary';
+        render();
+        showToast(item.urgent ? `«${item.name}» به عنوان ضروری ثبت شد` : `«${item.name}» به لیست اضافه شد`);
+      }
+
+      function updateItem(id, patch, undoMsg) {
+        const idx = state.items.findIndex(i => i.id === id);
+        if (idx === -1) return;
+        const prev = Object.assign({}, state.items[idx]);
+        state.items[idx] = Object.assign({}, prev, patch);
+        saveItems();
+        pushCloud(state.items[idx]);
+        render();
+        if (undoMsg) {
+          showToast(undoMsg, () => {
+            const cur = state.items.findIndex(i => i.id === id);
+            if (cur !== -1) {
+              state.items[cur] = prev;
+              saveItems();
+              pushCloud(prev);
+              render();
+            }
+          });
+        }
+      }
+
+      function removeItem(id) {
+        const idx = state.items.findIndex(i => i.id === id);
+        if (idx === -1) return;
+        const removed = state.items[idx];
+        state.items.splice(idx, 1);
+        saveItems();
+        deleteCloud(id);
+        render();
+        showToast(`«${removed.name}» حذف شد`, () => {
+          state.items.splice(idx, 0, removed);
+          saveItems();
+          pushCloud(removed);
+          render();
+        });
+      }
+
+      function renderHeaderAndHero() {
+        const isBuyer = state.role === 'my';
+        const pendingAll = state.items.filter(i => i.status === 'pending');
+        const urgentPending = pendingAll.filter(i => i.urgent);
+        const boughtAll = state.items.filter(i => i.status === 'bought');
+        const total = pendingAll.length + boughtAll.length;
+
+        // Top device pill switcher
+        const tabMy = document.getElementById('tabMyPhone');
+        const tabSpouse = document.getElementById('tabSpousePhone');
+        if (isBuyer) {
+          tabMy.className = 'h-10 rounded-xl text-[13px] font-bold flex items-center justify-center gap-1.5 bg-emeraldBrand-600 text-white shadow-sm transition-colors';
+          tabSpouse.className = 'h-10 rounded-xl text-[13px] font-semibold flex items-center justify-center gap-1.5 text-[#50645E] hover:text-[#1D2623] transition-colors';
+        } else {
+          tabSpouse.className = 'h-10 rounded-xl text-[13px] font-bold flex items-center justify-center gap-1.5 bg-emeraldBrand-600 text-white shadow-sm transition-colors';
+          tabMy.className = 'h-10 rounded-xl text-[13px] font-semibold flex items-center justify-center gap-1.5 text-[#50645E] hover:text-[#1D2623] transition-colors';
+        }
+
+        // Sync status
+        const dot = document.getElementById('statusDot');
+        const label = document.getElementById('statusLabel');
+        if (isCloud()) {
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-500 inline-block shrink-0';
+          label.textContent = 'متصل به Supabase';
+        } else {
+          dot.className = 'w-2 h-2 rounded-full bg-amber-400 inline-block shrink-0';
+          label.textContent = 'پیش‌نمایش محلی';
+        }
+
+        // At-store button & live banner
+        const atBtn = document.getElementById('atStoreBtn');
+        const banner = document.getElementById('atStoreBanner');
+        const bannerText = document.getElementById('atStoreBannerText');
+        const stopBtn = document.getElementById('stopAtStoreBtn');
+
+        if (isBuyer) {
+          atBtn.classList.remove('hidden');
+          atBtn.className = state.atStore
+            ? 'h-10 px-3 rounded-2xl bg-emeraldBrand-600 text-white text-[12px] font-bold flex items-center gap-1.5 shadow-sm transition-colors'
+            : 'h-10 px-3 rounded-2xl bg-white card-soft text-[#2C3A36] text-[12px] font-bold flex items-center gap-1.5 hover:bg-emeraldBrand-50 transition-colors';
+          bannerText.textContent = 'وضعیت «الان تو مغازه‌ام» فعال است و به همسرتان اطلاع داده شد.';
+          stopBtn.classList.remove('hidden');
+        } else {
+          atBtn.classList.add('hidden');
+          bannerText.textContent = 'همسرتان الان در مغازه است — اگر مورد جدیدی لازم است همین الان ثبت کنید.';
+          stopBtn.classList.add('hidden');
+        }
+        banner.classList.toggle('hidden', !state.atStore);
+
+        // Hero card figures
+        document.getElementById('heroRemainingTitle').textContent = pendingAll.length === 0
+          ? 'همه خریدها انجام شد'
+          : `${fmt(pendingAll.length)} قلم مانده`;
+
+        const sub = document.getElementById('heroUrgentSubtitle');
+        if (pendingAll.length === 0) {
+          sub.textContent = 'سبد خرید کامل است';
+          sub.className = 'text-[13px] font-semibold text-[#A6EAD6] mt-1';
+        } else if (urgentPending.length > 0) {
+          sub.textContent = `${fmt(urgentPending.length)} مورد ضروری دارید`;
+          sub.className = 'text-[13px] font-bold text-[#FFD57E] mt-1';
+        } else {
+          sub.textContent = 'همه عادی هستند';
+          sub.className = 'text-[13px] font-semibold text-[#FFD57E] mt-1';
+        }
+
+        const ratio = total > 0 ? boughtAll.length / total : 0;
+        document.getElementById('heroProgressFill').style.transform = `scaleX(${ratio})`;
+        document.getElementById('heroProgressText').textContent = `${fmt(boughtAll.length)} از ${fmt(total)} قلم خریده شده`;
+
+        // Segmented tabs (Buyer: برای خرید / خریده‌شده | Spouse: سفارش‌ها / پرتکرارها)
+        const btnP = document.getElementById('tabPendingBtn');
+        const btnS = document.getElementById('tabSecondaryBtn');
+        const badgeP = document.getElementById('badgePending');
+        const badgeS = document.getElementById('badgeSecondary');
+
+        document.getElementById('tabPendingText').textContent = isBuyer ? 'برای خرید' : 'سفارش‌ها';
+        document.getElementById('tabSecondaryText').textContent = isBuyer ? 'خریده‌شده' : 'پرتکرارها';
+
+        const activeNotBought = state.items.filter(i => i.status !== 'bought').length;
+        badgeP.textContent = fmt(isBuyer ? activeNotBought : state.items.length);
+        badgeS.textContent = fmt(isBuyer ? boughtAll.length : state.staples.length);
+
+        if (state.activeTab === 'primary') {
+          btnP.className = 'h-10 rounded-xl text-[13px] font-bold flex items-center justify-center gap-2 bg-white text-emeraldBrand-600 shadow-sm transition-colors';
+          badgeP.className = 'min-w-[24px] h-6 px-1.5 rounded-lg text-[12px] font-bold flex items-center justify-center bg-emeraldBrand-50 text-emeraldBrand-700';
+          btnS.className = 'h-10 rounded-xl text-[13px] font-semibold flex items-center justify-center gap-2 text-[#647570] transition-colors';
+          badgeS.className = 'min-w-[24px] h-6 px-1.5 rounded-lg text-[12px] font-bold flex items-center justify-center bg-[#D7E1DD] text-[#556661]';
+        } else {
+          btnS.className = 'h-10 rounded-xl text-[13px] font-bold flex items-center justify-center gap-2 bg-white text-emeraldBrand-600 shadow-sm transition-colors';
+          badgeS.className = 'min-w-[24px] h-6 px-1.5 rounded-lg text-[12px] font-bold flex items-center justify-center bg-emeraldBrand-50 text-emeraldBrand-700';
+          btnP.className = 'h-10 rounded-xl text-[13px] font-semibold flex items-center justify-center gap-2 text-[#647570] transition-colors';
+          badgeP.className = 'min-w-[24px] h-6 px-1.5 rounded-lg text-[12px] font-bold flex items-center justify-center bg-[#D7E1DD] text-[#556661]';
+        }
+
+        // Spouse quick composer visibility
+        const composer = document.getElementById('spouseQuickComposer');
+        composer.classList.toggle('hidden', isBuyer || state.activeTab !== 'primary');
+
+        const qBtn = document.getElementById('quickUrgentBtn');
+        qBtn.setAttribute('aria-pressed', String(state.quickUrgent));
+        qBtn.className = state.quickUrgent
+          ? 'h-8 px-2.5 rounded-xl text-[12px] font-bold flex items-center gap-1 transition-colors bg-urgent-600 text-white'
+          : 'h-8 px-2.5 rounded-xl text-[12px] font-bold flex items-center gap-1 transition-colors bg-appbg text-[#52635E]';
+
+        const qSel = document.getElementById('quickCategorySelect');
+        if (!qSel.options.length) {
+          qSel.innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${c.label}</option>`).join('');
+        }
+        qSel.value = state.quickCategory;
+
+        // Bottom CTA button
+        document.getElementById('bottomCtaWrap').classList.toggle('hidden', isBuyer);
+        document.getElementById('bottomAddLabel').textContent = 'ثبت سفارش جدید';
+      }
+
+      function renderFilters() {
+        const strip = document.getElementById('categoryFilterStrip');
+        if (state.activeTab !== 'primary') {
+          strip.classList.add('hidden');
+          return;
+        }
+        strip.classList.remove('hidden');
+
+        const urgentCount = state.items.filter(i => i.status !== 'bought' && i.urgent).length;
+        const pills = [
+          { id: 'all', label: 'همه' },
+          { id: 'urgent', label: urgentCount > 0 ? `ضروری‌ها (${fmt(urgentCount)})` : 'ضروری‌ها' },
+          ...CATEGORIES.map(c => ({ id: c.id, label: c.label }))
+        ];
+
+        strip.innerHTML = pills.map(p => {
+          const active = state.filter === p.id;
+          let cls = 'bg-white text-[#52635E] card-soft hover:bg-emeraldBrand-50';
+          if (active) {
+            cls = p.id === 'urgent'
+              ? 'bg-urgent-600 text-white shadow-sm'
+              : 'bg-emeraldBrand-600 text-white shadow-sm';
+          } else if (p.id === 'urgent' && urgentCount > 0) {
+            cls = 'bg-urgent-50 text-urgent-700 border border-urgent-100';
+          }
+          return `<button type="button" data-filter="${p.id}" class="h-8 px-3 rounded-xl text-[12px] font-bold shrink-0 transition-colors ${cls}">${p.label}</button>`;
+        }).join('');
+      }
+
+      function buildBuyerCard(item) {
+        const isUnavailable = item.status === 'unavailable';
+        const isUrgent = item.urgent && item.status === 'pending';
+
+        return `
+          <article class="bg-white rounded-2xl px-4 py-3.5 ${isUrgent ? 'urgent-edge' : 'card-soft'} space-y-2.5" data-id="${esc(item.id)}">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3 min-w-0 flex-1">
+                <button
+                  type="button"
+                  data-action="mark-bought"
+                  data-id="${esc(item.id)}"
+                  aria-label="تیک خرید"
+                  class="mt-0.5 w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
+                    isUrgent ? 'border-urgent-600 bg-urgent-50/40 hover:bg-urgent-50' : 'border-[#B8C7C1] bg-white hover:border-emeraldBrand-600'
+                  }"
+                ></button>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <h3 class="text-[15px] font-bold text-[#192420]"><bdi>${esc(item.name)}</bdi></h3>
+                    ${isUrgent ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-urgent-50 text-urgent-700">ضروری</span>' : ''}
+                  </div>
+                  ${item.note ? `<p class="text-[12px] text-[#758580] mt-0.5"><bdi>${esc(item.note)}</bdi></p>` : ''}
+                  ${isUnavailable ? `<p class="text-[12px] font-semibold text-warn-700 bg-warn-50 px-2.5 py-1 rounded-xl inline-block mt-1.5">پیدا نشد: <bdi>${esc(item.unavailableReason || 'ناموجود')}</bdi></p>` : ''}
+                </div>
+              </div>
+
+              ${item.qty ? `<span class="px-2.5 py-1 rounded-xl text-[12px] font-bold shrink-0 ${isUrgent ? 'bg-urgent-50 text-urgent-700' : 'bg-emeraldBrand-50 text-emeraldBrand-700'}"><bdi>${esc(item.qty)}</bdi></span>` : ''}
+            </div>
+
+            <div class="flex items-center gap-2 pt-2 border-t border-[#EFF4F2]">
+              <button type="button" data-action="mark-bought" data-id="${esc(item.id)}" class="flex-1 h-9 rounded-xl bg-emeraldBrand-600 hover:bg-emeraldBrand-700 text-white text-[13px] font-bold flex items-center justify-center gap-1.5 transition-colors">
+                <i data-lucide="check" class="w-4 h-4" stroke-width="2.2"></i>
+                <span>خریدم</span>
+              </button>
+              ${item.status === 'pending' ? `
+                <button type="button" data-action="mark-unavailable" data-id="${esc(item.id)}" class="h-9 px-3 rounded-xl bg-warn-50 hover:bg-warn-100 text-warn-700 text-[12px] font-bold transition-colors">
+                  پیدا نشد
+                </button>
+              ` : `
+                <button type="button" data-action="restore-pending" data-id="${esc(item.id)}" class="h-9 px-3 rounded-xl bg-emeraldBrand-50 hover:bg-emeraldBrand-100 text-emeraldBrand-700 text-[12px] font-bold transition-colors">
+                  موجود شد
+                </button>
+              `}
+            </div>
+          </article>
+        `;
+      }
+
+      function buildSpouseCard(item) {
+        const cat = getCat(item.category);
+        const isBought = item.status === 'bought';
+        const isUnavailable = item.status === 'unavailable';
+        const isUrgent = item.urgent && !isBought;
+
+        const statusBadge = isBought
+          ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-emeraldBrand-50 text-emeraldBrand-700">خریده شد</span>'
+          : isUnavailable
+            ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-warn-100 text-warn-700">پیدا نشد</span>'
+            : '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-appbg text-[#64736E]">در انتظار</span>';
+
+        return `
+          <article class="bg-white rounded-2xl px-4 py-3.5 ${isUrgent ? 'urgent-edge' : 'card-soft'} ${isBought ? 'opacity-75' : ''} space-y-2.5" data-id="${esc(item.id)}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-[15px] font-bold ${isBought ? 'line-through text-[#8E9E99]' : 'text-[#192420]'}"><bdi>${esc(item.name)}</bdi></h3>
+                  ${item.qty ? `<span class="px-2 py-0.5 rounded-lg text-[12px] font-bold bg-emeraldBrand-50 text-emeraldBrand-700"><bdi>${esc(item.qty)}</bdi></span>` : ''}
+                  ${isUrgent ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-urgent-50 text-urgent-700">ضروری</span>' : ''}
+                </div>
+                ${item.note ? `<p class="text-[12px] text-[#758580] mt-0.5"><bdi>${esc(item.note)}</bdi></p>` : ''}
+                ${isUnavailable && item.unavailableReason ? `<p class="text-[12px] font-semibold text-warn-700 mt-1">گزارش خریدار: <bdi>${esc(item.unavailableReason)}</bdi></p>` : ''}
+              </div>
+              ${statusBadge}
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#EFF4F2]">
+              <div class="flex items-center gap-2 text-[11px] text-[#7B8B86]">
+                <span class="inline-flex items-center gap-1 font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full ${cat.dot}"></span>
+                  <span>${cat.label}</span>
+                </span>
+                <span>${esc(item.addedAt)}</span>
+              </div>
+
+              <div class="flex items-center gap-1">
+                ${!isBought ? `
+                  <button type="button" data-action="toggle-urgent" data-id="${esc(item.id)}" class="h-8 px-2.5 rounded-xl text-[11px] font-bold transition-colors ${
+                    item.urgent ? 'bg-urgent-50 text-urgent-700' : 'bg-appbg text-[#52635E] hover:bg-emeraldBrand-50'
+                  }">
+                    ${item.urgent ? 'عادی کردن' : 'ضروری'}
+                  </button>
+                ` : ''}
+                ${isUnavailable ? `
+                  <button type="button" data-action="restore-pending" data-id="${esc(item.id)}" class="h-8 px-2.5 rounded-xl bg-emeraldBrand-50 text-emeraldBrand-700 text-[11px] font-bold">
+                    سفارش مجدد
+                  </button>
+                ` : ''}
+                <button type="button" data-action="edit" data-id="${esc(item.id)}" aria-label="ویرایش" class="w-8 h-8 rounded-xl text-[#7B8B86] hover:text-emeraldBrand-600 hover:bg-emeraldBrand-50 flex items-center justify-center transition-colors">
+                  <i data-lucide="pencil" class="w-4 h-4" stroke-width="1.8"></i>
+                </button>
+                <button type="button" data-action="delete" data-id="${esc(item.id)}" aria-label="حذف" class="w-8 h-8 rounded-xl text-[#8D9C97] hover:text-urgent-600 hover:bg-urgent-50 flex items-center justify-center transition-colors">
+                  <i data-lucide="trash-2" class="w-4 h-4" stroke-width="1.8"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderContent() {
+        const container = document.getElementById('mainContentContainer');
+        const emptyBox = document.getElementById('emptyStateBox');
+        const isBuyer = state.role === 'my';
+        const q = state.searchQuery.trim().toLowerCase();
+
+        // SECONDARY TAB
+        if (state.activeTab === 'secondary') {
+          if (isBuyer) {
+            // Buyer: Bought items
+            const bought = state.items.filter(i => i.status === 'bought' && (!q || i.name.toLowerCase().includes(q)));
+            if (bought.length === 0) {
+              container.innerHTML = '';
+              emptyBox.classList.remove('hidden');
+              document.getElementById('emptyTitle').textContent = 'هنوز کالایی خریداری نشده';
+              document.getElementById('emptyDesc').textContent = 'مواردی که تیک خرید می‌زنید اینجا نمایش داده می‌شوند.';
+              return;
+            }
+            emptyBox.classList.add('hidden');
+            container.innerHTML = `
+              <div class="flex items-center justify-between gap-2.5 px-1">
+                <div class="flex items-center gap-1.5 text-[13px] font-bold text-[#495A55]">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emeraldBrand-600" stroke-width="2"></i>
+                  <span>خریداری‌شده‌ها</span>
+                </div>
+                <div class="flex-1 h-px bg-[#DCE5E1]"></div>
+                <button id="clearBoughtBtn" type="button" class="text-[12px] font-bold text-urgent-600 hover:underline">پاکسازی</button>
+              </div>
+              <div class="space-y-2.5">
+                ${bought.map(item => `
+                  <article class="bg-white rounded-2xl px-4 py-3 card-soft flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-6 h-6 rounded-full bg-emeraldBrand-600 text-white flex items-center justify-center shrink-0">
+                        <i data-lucide="check" class="w-3.5 h-3.5" stroke-width="2.5"></i>
+                      </div>
+                      <div class="min-w-0">
+                        <div class="text-[14px] font-bold text-[#8E9E99] line-through truncate"><bdi>${esc(item.name)}</bdi></div>
+                        <div class="text-[11px] text-[#7B8B86]">${getCat(item.category).label}${item.qty ? ' · ' + esc(item.qty) : ''}</div>
+                      </div>
+                    </div>
+                    <button type="button" data-action="restore-pending" data-id="${esc(item.id)}" class="h-8 px-3 rounded-xl bg-appbg hover:bg-emeraldBrand-50 text-[#32423D] text-[12px] font-bold shrink-0">
+                      بازگردانی
+                    </button>
+                  </article>
+                `).join('')}
+              </div>
+            `;
+            return;
+          } else {
+            // Spouse: Frequent Staples Library
+            emptyBox.classList.add('hidden');
+            container.innerHTML = `
+              <div class="bg-white rounded-2xl p-4 card-soft space-y-3">
+                <div>
+                  <h2 class="text-[15px] font-bold text-[#1B2522]">اقلام پرتکرار خانه</h2>
+                  <p class="text-[12px] text-[#6D7C77] mt-0.5">با یک لمس به لیست خرید امروز اضافه می‌شود.</p>
+                </div>
+                <form id="addStapleForm" class="flex items-center gap-2">
+                  <input id="newStapleInput" type="text" placeholder="نام قلم پرتکرار جدید..." class="flex-1 h-10 bg-appbg rounded-xl px-3 text-[13px] focus:outline-none focus:ring-2 focus:ring-emeraldBrand-600/25" />
+                  <button type="submit" class="h-10 px-4 rounded-xl bg-emeraldBrand-600 text-white text-[13px] font-bold shrink-0">افزودن</button>
+                </form>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5" id="staplesGrid">
+                ${state.staples.map((st, idx) => {
+                  const active = state.items.some(i => i.name === st.name && i.status === 'pending');
+                  return `
+                    <button type="button" data-staple-idx="${idx}" class="text-start bg-white rounded-2xl p-3.5 card-soft border ${active ? 'border-emeraldBrand-600 bg-emeraldBrand-50/40' : 'border-transparent'} hover:border-emeraldBrand-600 transition-colors flex flex-col justify-between gap-2">
+                      <div class="flex items-start justify-between gap-2">
+                        <span class="text-[14px] font-bold text-[#192420]"><bdi>${esc(st.name)}</bdi></span>
+                        <i data-lucide="${active ? 'check' : 'plus'}" class="w-4 h-4 ${active ? 'text-emeraldBrand-600' : 'text-[#85948F]'} shrink-0" stroke-width="2"></i>
+                      </div>
+                      <span class="text-[11px] font-medium text-[#6D7C77]">${getCat(st.category).label}${st.qty ? ' · ' + esc(st.qty) : ''}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            `;
+            return;
+          }
+        }
+
+        // PRIMARY TAB
+        const filtered = state.items.filter(item => {
+          if (isBuyer && item.status === 'bought') return false;
+          if (state.filter === 'urgent' && !item.urgent) return false;
+          if (state.filter !== 'all' && state.filter !== 'urgent' && item.category !== state.filter) return false;
+          if (!q) return true;
+          return (
+            item.name.toLowerCase().includes(q) ||
+            (item.note || '').toLowerCase().includes(q) ||
+            getCat(item.category).label.includes(q)
+          );
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = '';
+          emptyBox.classList.remove('hidden');
+          document.getElementById('emptyTitle').textContent = q ? 'کالایی با این عبارت پیدا نشد' : 'موردی در این بخش نیست';
+          document.getElementById('emptyDesc').textContent = isBuyer
+            ? 'همه خریدهای این بخش انجام شده است.'
+            : 'می‌توانید از کادر بالا یا دکمه پایین سفارش جدید ثبت کنید.';
+          return;
+        }
+
+        emptyBox.classList.add('hidden');
+
+        if (isBuyer) {
+          // Group by shop category with urgent categories first
+          const groups = CATEGORIES.map(cat => {
+            const list = filtered
+              .filter(i => i.category === cat.id)
+              .sort((a, b) => {
+                if (a.status !== b.status) return a.status === 'pending' ? -1 : 1;
+                if (a.urgent !== b.urgent) return a.urgent ? -1 : 1;
+                return 0;
+              });
+            return { cat, list };
+          }).filter(g => g.list.length > 0);
+
+          groups.sort((a, b) => {
+            const au = a.list.some(i => i.urgent && i.status === 'pending') ? 1 : 0;
+            const bu = b.list.some(i => i.urgent && i.status === 'pending') ? 1 : 0;
+            return bu - au;
+          });
+
+          container.innerHTML = groups.map(g => `
+            <section class="space-y-2.5">
+              <div class="flex items-center gap-2.5 px-1">
+                <div class="flex items-center gap-1.5 text-[13px] font-bold text-[#44544F] shrink-0">
+                  <span class="w-2 h-2 rounded-full ${g.cat.dot}"></span>
+                  <span>${g.cat.label}</span>
+                </div>
+                <div class="flex-1 h-px bg-[#DCE5E1]"></div>
+                <span class="text-[11px] font-semibold text-[#7B8B86]">${fmt(g.list.length)} قلم</span>
+              </div>
+              <div class="space-y-2.5">${g.list.map(buildBuyerCard).join('')}</div>
+            </section>
+          `).join('');
+        } else {
+          // Spouse view: Urgent -> Normal -> Unavailable -> Bought
+          const urgentList = filtered.filter(i => i.status === 'pending' && i.urgent);
+          const normalList = filtered.filter(i => i.status === 'pending' && !i.urgent);
+          const otherList = filtered.filter(i => i.status !== 'pending');
+
+          let html = '';
+          if (urgentList.length) {
+            html += `
+              <section class="space-y-2.5">
+                <div class="flex items-center gap-2.5 px-1">
+                  <div class="flex items-center gap-1.5 text-[13px] font-bold text-urgent-600 shrink-0">
+                    <i data-lucide="flame" class="w-4 h-4" stroke-width="2"></i>
+                    <span>ضروری</span>
+                  </div>
+                  <div class="flex-1 h-px bg-urgent-100"></div>
+                </div>
+                <div class="space-y-2.5">${urgentList.map(buildSpouseCard).join('')}</div>
+              </section>
+            `;
+          }
+          if (normalList.length) {
+            html += `
+              <section class="space-y-2.5">
+                <div class="flex items-center gap-2.5 px-1">
+                  <div class="flex items-center gap-1.5 text-[13px] font-bold text-[#495A55] shrink-0">
+                    <i data-lucide="list" class="w-4 h-4" stroke-width="2"></i>
+                    <span>عادی</span>
+                  </div>
+                  <div class="flex-1 h-px bg-[#DCE5E1]"></div>
+                </div>
+                <div class="space-y-2.5">${normalList.map(buildSpouseCard).join('')}</div>
+              </section>
+            `;
+          }
+          if (otherList.length) {
+            html += `
+              <section class="space-y-2.5">
+                <div class="flex items-center gap-2.5 px-1">
+                  <div class="flex items-center gap-1.5 text-[13px] font-bold text-[#6E7D78] shrink-0">
+                    <i data-lucide="history" class="w-4 h-4" stroke-width="2"></i>
+                    <span>تعیین تکلیف شده</span>
+                  </div>
+                  <div class="flex-1 h-px bg-[#DCE5E1]"></div>
+                </div>
+                <div class="space-y-2.5">${otherList.map(buildSpouseCard).join('')}</div>
+              </section>
+            `;
+          }
+          container.innerHTML = html;
+        }
+      }
+
+      function renderSheetControls() {
+        const nBtn = document.getElementById('prioNormalBtn');
+        const uBtn = document.getElementById('prioUrgentBtn');
+        if (state.formUrgent) {
+          uBtn.className = 'rounded-xl text-[13px] font-bold bg-urgent-600 text-white shadow-sm transition-colors';
+          nBtn.className = 'rounded-xl text-[13px] font-semibold text-[#64736E] transition-colors';
+        } else {
+          nBtn.className = 'rounded-xl text-[13px] font-bold bg-white text-emeraldBrand-700 shadow-sm transition-colors';
+          uBtn.className = 'rounded-xl text-[13px] font-semibold text-[#64736E] transition-colors';
+        }
+
+        const grid = document.getElementById('sheetCategoryGrid');
+        grid.innerHTML = CATEGORIES.map(c => {
+          const active = state.formCategory === c.id;
+          return `<button type="button" data-sheet-cat="${c.id}" class="h-10 rounded-xl text-[12px] font-bold transition-colors ${
+            active ? 'bg-emeraldBrand-600 text-white shadow-sm' : 'bg-appbg text-[#52635E] hover:bg-emeraldBrand-50'
+          }">${c.label}</button>`;
+        }).join('');
+      }
+
+      function openItemSheet(item) {
+        const sheet = document.getElementById('itemSheet');
+        const delBtn = document.getElementById('deleteItemBtn');
+        const heading = document.getElementById('sheetHeading');
+
+        if (item) {
+          heading.textContent = 'ویرایش سفارش';
+          document.getElementById('editIdInput').value = item.id;
+          document.getElementById('nameInput').value = item.name;
+          document.getElementById('qtyInput').value = item.qty || '';
+          document.getElementById('noteInput').value = item.note || '';
+          state.formUrgent = Boolean(item.urgent);
+          state.formCategory = item.category || 'supermarket';
+          delBtn.classList.remove('hidden');
+        } else {
+          heading.textContent = 'ثبت سفارش جدید';
+          document.getElementById('editIdInput').value = '';
+          document.getElementById('nameInput').value = document.getElementById('quickNameInput').value.trim();
+          document.getElementById('qtyInput').value = '';
+          document.getElementById('noteInput').value = '';
+          state.formUrgent = state.quickUrgent;
+          state.formCategory = state.quickCategory;
+          delBtn.classList.add('hidden');
+        }
+
+        renderSheetControls();
+        sheet.classList.remove('hidden');
+        sheet.classList.add('flex');
+        setTimeout(() => document.getElementById('nameInput').focus(), 70);
+      }
+
+      function closeItemSheet() {
+        const sheet = document.getElementById('itemSheet');
+        sheet.classList.add('hidden');
+        sheet.classList.remove('flex');
+      }
+
+      function openUnavailableSheet(id) {
+        const item = state.items.find(i => i.id === id);
+        if (!item) return;
+        state.unavailableTargetId = id;
+        document.getElementById('unavailableItemLabel').textContent = `کالا: ${item.name}`;
+        document.getElementById('customReasonInput').value = '';
+        const sheet = document.getElementById('unavailableSheet');
+        sheet.classList.remove('hidden');
+        sheet.classList.add('flex');
+      }
+
+      function closeUnavailableSheet() {
+        state.unavailableTargetId = null;
+        const sheet = document.getElementById('unavailableSheet');
+        sheet.classList.add('hidden');
+        sheet.classList.remove('flex');
+      }
+
+      function openGuideSheet() {
+        document.getElementById('sbUrlInput').value = state.sync.url || '';
+        document.getElementById('sbKeyInput').value = state.sync.key || '';
+        const sheet = document.getElementById('guideSheet');
+        sheet.classList.remove('hidden');
+        sheet.classList.add('flex');
+      }
+
+      function closeGuideSheet() {
+        const sheet = document.getElementById('guideSheet');
+        sheet.classList.add('hidden');
+        sheet.classList.remove('flex');
+      }
+
+      function render() {
+        const onboarding = document.getElementById('onboardingScreen');
+        const main = document.getElementById('mainApp');
+
+        if (!state.role) {
+          onboarding.classList.remove('hidden');
+          onboarding.classList.add('flex');
+          main.classList.add('hidden');
+          main.classList.remove('flex');
+          document.getElementById('onboardingSyncText').textContent = isCloud() ? 'متصل به Supabase' : 'پیش‌نمایش محلی';
+          const p = state.items.filter(i => i.status === 'pending').length;
+          const u = state.items.filter(i => i.status === 'pending' && i.urgent).length;
+          document.getElementById('onboardingSummaryBadge').textContent = `${fmt(p)} قلم مانده (${fmt(u)} ضروری)`;
+        } else {
+          onboarding.classList.add('hidden');
+          onboarding.classList.remove('flex');
+          main.classList.remove('hidden');
+          main.classList.add('flex');
+          renderHeaderAndHero();
+          renderFilters();
+          renderContent();
+        }
+
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      function bindEvents() {
+        // Onboarding selection
+        function pickRole(role) {
+          state.role = role;
+          state.activeTab = 'primary';
+          state.filter = 'all';
+          if (document.getElementById('rememberRoleCheck').checked) {
+            try { localStorage.setItem(KEY_ROLE, role); } catch (e) {}
+          } else {
+            try { localStorage.removeItem(KEY_ROLE); } catch (e) {}
+          }
+          render();
+        }
+        document.getElementById('selectMyPhoneBtn').addEventListener('click', () => pickRole('my'));
+        document.getElementById('selectSpousePhoneBtn').addEventListener('click', () => pickRole('spouse'));
+
+        // Top pill switcher
+        document.getElementById('tabMyPhone').addEventListener('click', () => {
+          state.role = 'my';
+          state.activeTab = 'primary';
+          render();
+          showToast('نمای گوشی من (خریدار)');
+        });
+        document.getElementById('tabSpousePhone').addEventListener('click', () => {
+          state.role = 'spouse';
+          state.activeTab = 'primary';
+          render();
+          showToast('نمای گوشی همسرم (ثبت سفارش)');
+        });
+
+        // At-store toggle
+        document.getElementById('atStoreBtn').addEventListener('click', () => {
+          state.atStore = !state.atStore;
+          render();
+          showToast(state.atStore ? 'اعلان «الان تو مغازه‌ام» فعال شد' : 'وضعیت حضور در مغازه پایان یافت');
+        });
+        document.getElementById('stopAtStoreBtn').addEventListener('click', () => {
+          state.atStore = false;
+          render();
+        });
+
+        // Segmented tabs
+        document.getElementById('tabPendingBtn').addEventListener('click', () => {
+          state.activeTab = 'primary';
+          render();
+        });
+        document.getElementById('tabSecondaryBtn').addEventListener('click', () => {
+          state.activeTab = 'secondary';
+          render();
+        });
+
+        // Search toggle
+        document.getElementById('toggleSearchBtn').addEventListener('click', () => {
+          state.searchOpen = !state.searchOpen;
+          document.getElementById('searchBarWrap').classList.toggle('hidden', !state.searchOpen);
+          if (state.searchOpen) {
+            document.getElementById('searchInput').focus();
+          } else {
+            state.searchQuery = '';
+            document.getElementById('searchInput').value = '';
+            renderContent();
+            if (window.lucide) window.lucide.createIcons();
+          }
+        });
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          renderContent();
+          if (window.lucide) window.lucide.createIcons();
+        });
+        document.getElementById('clearSearchBtn').addEventListener('click', () => {
+          state.searchQuery = '';
+          document.getElementById('searchInput').value = '';
+          renderContent();
+          if (window.lucide) window.lucide.createIcons();
+        });
+
+        // Spouse quick composer
+        document.getElementById('quickUrgentBtn').addEventListener('click', () => {
+          state.quickUrgent = !state.quickUrgent;
+          renderHeaderAndHero();
+          if (window.lucide) window.lucide.createIcons();
+        });
+        document.getElementById('quickCategorySelect').addEventListener('change', (e) => {
+          state.quickCategory = e.target.value;
+        });
+        document.getElementById('quickAddForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('quickNameInput');
+          if (!inp.value.trim()) {
+            inp.focus();
+            showToast('نام کالا را وارد کنید');
+            return;
+          }
+          addItem({ name: inp.value, qty: '', category: state.quickCategory, urgent: state.quickUrgent, note: '' });
+          inp.value = '';
+          state.quickUrgent = false;
+          render();
+        });
+        document.getElementById('openDetailAddBtn').addEventListener('click', () => openItemSheet(null));
+
+        // Category filter strip
+        document.getElementById('categoryFilterStrip').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-filter]');
+          if (!btn) return;
+          state.filter = btn.getAttribute('data-filter');
+          render();
+        });
+
+        // Delegated main content clicks & submits
+        document.getElementById('mainContentContainer').addEventListener('click', (e) => {
+          if (e.target.closest('#clearBoughtBtn')) {
+            const removed = state.items.filter(i => i.status === 'bought');
+            if (!removed.length) return;
+            state.items = state.items.filter(i => i.status !== 'bought');
+            saveItems();
+            removed.forEach(i => deleteCloud(i.id));
+            render();
+            showToast('خریداری‌شده‌ها پاک شدند', () => {
+              state.items = state.items.concat(removed);
+              saveItems();
+              removed.forEach(pushCloud);
+              render();
+            });
+            return;
+          }
+
+          const stapleBtn = e.target.closest('[data-staple-idx]');
+          if (stapleBtn) {
+            const st = state.staples[Number(stapleBtn.getAttribute('data-staple-idx'))];
+            if (!st) return;
+            if (state.items.some(i => i.name === st.name && i.status === 'pending')) {
+              showToast(`«${st.name}» از قبل در لیست هست`);
+              return;
+            }
+            addItem({ name: st.name, qty: st.qty, category: st.category, urgent: false, note: st.note || '' });
+            return;
+          }
+
+          const btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          const action = btn.getAttribute('data-action');
+          const id = btn.getAttribute('data-id');
+          const item = state.items.find(i => i.id === id);
+          if (!item) return;
+
+          if (action === 'mark-bought') {
+            updateItem(id, { status: 'bought', unavailableReason: '' }, `«${item.name}» خریداری شد`);
+          } else if (action === 'mark-unavailable') {
+            openUnavailableSheet(id);
+          } else if (action === 'restore-pending') {
+            updateItem(id, { status: 'pending', unavailableReason: '' }, `«${item.name}» به لیست برگشت`);
+          } else if (action === 'toggle-urgent') {
+            updateItem(id, { urgent: !item.urgent });
+            showToast(!item.urgent ? 'اولویت به ضروری تغییر کرد' : 'اولویت به عادی تغییر کرد');
+          } else if (action === 'edit') {
+            openItemSheet(item);
+          } else if (action === 'delete') {
+            removeItem(id);
+          }
+        });
+
+        document.getElementById('mainContentContainer').addEventListener('submit', (e) => {
+          if (e.target.id === 'addStapleForm') {
+            e.preventDefault();
+            const inp = document.getElementById('newStapleInput');
+            const name = inp.value.trim();
+            if (!name) return;
+            state.staples.unshift({ name, qty: '', category: 'supermarket', note: '' });
+            saveStaples();
+            render();
+            showToast('به اقلام پرتکرار اضافه شد');
+          }
+        });
+
+        // Bottom Add CTA & Item Sheet
+        document.getElementById('bottomAddBtn').addEventListener('click', () => openItemSheet(null));
+        document.getElementById('closeItemSheetBtn').addEventListener('click', closeItemSheet);
+        document.getElementById('itemSheet').addEventListener('click', (e) => {
+          if (e.target.id === 'itemSheet') closeItemSheet();
+        });
+        document.getElementById('prioNormalBtn').addEventListener('click', () => {
+          state.formUrgent = false;
+          renderSheetControls();
+        });
+        document.getElementById('prioUrgentBtn').addEventListener('click', () => {
+          state.formUrgent = true;
+          renderSheetControls();
+        });
+        document.getElementById('sheetCategoryGrid').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-sheet-cat]');
+          if (!btn) return;
+          state.formCategory = btn.getAttribute('data-sheet-cat');
+          renderSheetControls();
+        });
+        document.getElementById('itemForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const id = document.getElementById('editIdInput').value;
+          const payload = {
+            name: document.getElementById('nameInput').value.trim(),
+            qty: document.getElementById('qtyInput').value.trim(),
+            category: state.formCategory,
+            urgent: state.formUrgent,
+            note: document.getElementById('noteInput').value.trim()
+          };
+          if (!payload.name) return;
+          if (id) {
+            updateItem(id, payload);
+            showToast('سفارش ویرایش شد');
+          } else {
+            addItem(payload);
+            document.getElementById('quickNameInput').value = '';
+          }
+          closeItemSheet();
+        });
+        document.getElementById('deleteItemBtn').addEventListener('click', () => {
+          const id = document.getElementById('editIdInput').value;
+          if (id) {
+            removeItem(id);
+            closeItemSheet();
+          }
+        });
+
+        // Unavailable Sheet
+        document.getElementById('closeUnavailableSheetBtn').addEventListener('click', closeUnavailableSheet);
+        document.getElementById('unavailableSheet').addEventListener('click', (e) => {
+          if (e.target.id === 'unavailableSheet') closeUnavailableSheet();
+        });
+        document.getElementById('unavailablePresetReasons').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-reason]');
+          if (!btn || !state.unavailableTargetId) return;
+          updateItem(
+            state.unavailableTargetId,
+            { status: 'unavailable', unavailableReason: btn.getAttribute('data-reason') },
+            'وضعیت به پیدا نشد تغییر کرد'
+          );
+          closeUnavailableSheet();
+        });
+        document.getElementById('submitCustomReasonBtn').addEventListener('click', () => {
+          if (!state.unavailableTargetId) return;
+          const reason = document.getElementById('customReasonInput').value.trim() || 'ناموجود';
+          updateItem(
+            state.unavailableTargetId,
+            { status: 'unavailable', unavailableReason: reason },
+            'وضعیت به پیدا نشد تغییر کرد'
+          );
+          closeUnavailableSheet();
+        });
+
+        // Guide & Sync Sheet
+        document.getElementById('openGuideBtn').addEventListener('click', openGuideSheet);
+        document.getElementById('closeGuideSheetBtn').addEventListener('click', closeGuideSheet);
+        document.getElementById('guideSheet').addEventListener('click', (e) => {
+          if (e.target.id === 'guideSheet') closeGuideSheet();
+        });
+        document.getElementById('backToOnboardingBtn').addEventListener('click', () => {
+          closeGuideSheet();
+          state.role = null;
+          render();
+        });
+
+        document.getElementById('copySqlBtn').addEventListener('click', () => {
+          const txt = document.getElementById('sqlSnippet').textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(() => showToast('کد SQL کپی شد')).catch(() => fallbackCopy(txt));
+          } else {
+            fallbackCopy(txt);
+          }
+        });
+        function fallbackCopy(txt) {
+          const ta = document.createElement('textarea');
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); showToast('کد SQL کپی شد'); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+
+        document.getElementById('syncForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const url = document.getElementById('sbUrlInput').value.trim();
+          const key = document.getElementById('sbKeyInput').value.trim();
+          if (!url.startsWith('https://') || !key) {
+            showToast('آدرس معتبر https و کلید را وارد کنید');
+            return;
+          }
+          state.sync = { url, key };
+          try { localStorage.setItem(KEY_SYNC, JSON.stringify(state.sync)); } catch (err) {}
+          setupPolling();
+          render();
+          closeGuideSheet();
+          showToast('اتصال به Supabase ذخیره شد');
+        });
+
+        document.getElementById('useLocalBtn').addEventListener('click', () => {
+          state.sync = { url: '', key: '' };
+          try { localStorage.removeItem(KEY_SYNC); } catch (err) {}
+          setupPolling();
+          render();
+          closeGuideSheet();
+          showToast('به حالت محلی برگشتید');
+        });
+
+        // Snackbar Undo
+        document.getElementById('snackbarUndoBtn').addEventListener('click', () => {
+          if (typeof state.undoFn === 'function') {
+            state.undoFn();
+            state.undoFn = null;
+            document.getElementById('snackbar').classList.add('hidden');
+            document.getElementById('snackbar').classList.remove('flex');
+          }
+        });
+      }
+
+      let deferredInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const lbl = document.getElementById('installPwaBtnLabel');
+        if (lbl) lbl.textContent = 'نصب مستقیم اپلیکیشن سبد ما';
+      });
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        showToast('اپلیکیشن سبد ما روی گوشی نصب شد');
+      });
+      document.getElementById('installPwaBtn').addEventListener('click', async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+        } else {
+          showToast('از منوی سه‌نقطه کروم گزینه‌ی Install app را بزنید');
+        }
+      });
+      if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      loadAll();
+      bindEvents();
+      render();
+      setupPolling();
+    })();
+  </script>
+</body>
+</html>
